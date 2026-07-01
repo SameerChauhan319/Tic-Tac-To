@@ -1,0 +1,23 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# PyInstaller builds
+build/
+dist/
+
+# Local settings and scores database
+tic_tac_toe/scores.json
+tic_tac_toe/scores.json.backup
+tic_tac_toe/test_scores.json
+
+# Dynamically generated audio assets
+tic_tac_toe/assets/*.wav
+
+# IDEs and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

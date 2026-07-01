@@ -1,0 +1,66 @@
+======================================================================
+                  SAMEER'S TIC-TAC-TOE - PROJECT NOTES
+======================================================================
+
+----------------------------------------------------------------------
+1. EMBEDDED BEGINNER MISTAKES (Made & Solved During Build)
+----------------------------------------------------------------------
+
+MISTAKE 1: Wrong Board Indexing (Winner Detection)
+- BUG: I thought the board was a 2D array, so I was trying to check combinations 
+  using board[i][j], board[i][j+1], and board[i][j+2], which crashed with an IndexError.
+  Code that crashed:
+    # for i in range(3):
+    #     for j in range(3):
+    #         if board[i][j] == board[i][j+1] == board[i][j+2]:
+- FIX: The board is a flat list of 9 elements. I switched to a predefined 
+  list of winning combinations (`winning_combos`) representing indices:
+  Rows: [0,1,2], [3,4,5], [6,7,8]
+  Cols: [0,3,6], [1,4,7], [2,5,8]
+  Diagonals: [0,4,8], [2,4,6]
+
+MISTAKE 2: Lambda Closure Bug (Button Grid Bindings)
+- BUG: When I created the 3x3 buttons in a loop and assigned commands using 
+  `command=lambda: handle_click(i)`, every single button ended up calling `handle_click(8)` 
+  because `i` had finished looping and was stuck at 8.
+- FIX: I learned about lambda closures and default arguments. Changing it to 
+  `command=lambda i=i: handle_click(i)` captures the specific loop index at 
+  the moment of creation.
+
+MISTAKE 3: Score Incrementing Twice
+- BUG: Whenever a player won, their win score went up by 2 instead of 1. 
+  This happened because I was calling the score updating function inside both 
+  `check_winner()` and `handle_click()`.
+- FIX: I removed the update logic from `handle_click()`, making sure the score 
+  is only updated exactly once inside `check_winner()` when a winning combination is met.
+
+MISTAKE 4: Reading Name Entries Too Early (Empty Names)
+- BUG: I originally read the player names at the very top of the script using 
+  `p1_name = p1.get()` immediately as the window loaded. This meant the names 
+  were always stored as empty strings (`""`) because the user hadn't typed anything yet!
+- FIX: I moved the `.get()` calls inside the click handler so the names are read 
+  dynamically when the first move is actually made.
+
+----------------------------------------------------------------------
+2. FUTURE SUGGESTIONS & IMPROVEMENTS
+----------------------------------------------------------------------
+
+1. Animate Win Paths:
+   Instead of just coloring the background of the winning cells instantly, 
+   animate them (e.g., flashing effect) to make victory feel even more satisfying.
+
+2. Move Timer:
+   Add a 10-second countdown timer for each turn. If a player fails to make a move 
+   within the time limit, they forfeit their turn or auto-make a random move.
+
+3. Sound Effects:
+   Import python's built-in `winsound` module (on Windows) or play `.wav` sound files 
+   on clicks, win conditions, and draws.
+
+4. Persistent High Score Tracking:
+   Save the players' wins and losses to a local `scores.txt` or JSON file so their 
+   historical scores persist even after closing and restarting the game.
+
+5. AI Opponent (Single Player Mode):
+   Implement a minimax algorithm or simple heuristic-based AI opponent so a player 
+   can play solo against the computer.
